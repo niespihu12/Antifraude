@@ -49,10 +49,10 @@ export function StateDistributionCard({ compact }: { compact?: boolean }) {
         >
           <div className="grid size-32 place-items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-center">
             <div>
-              <p className="font-mono-jetbrains text-2xl font-bold text-slate-900">
+              <p className="font-mono-jetbrains text-titulo font-bold text-slate-900">
                 {formatNumber(metrics.totalAlerts)}
               </p>
-              <p className="text-[10px] uppercase tracking-wider text-slate-500">
+              <p className="text-etiqueta uppercase tracking-wider text-slate-500">
                 total
               </p>
             </div>
@@ -68,7 +68,7 @@ export function StateDistributionCard({ compact }: { compact?: boolean }) {
                 : 0;
 
             return (
-              <div key={phase} className="flex items-center gap-2 text-xs">
+              <div key={phase} className="flex items-center gap-2 text-etiqueta">
                 <span
                   className="size-2 rounded-full"
                   style={{ backgroundColor: phaseColors[phase] }}
@@ -95,12 +95,12 @@ export function StateDistributionCard({ compact }: { compact?: boolean }) {
       <div className="mb-4 flex items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <PieChart className="size-4 text-[#0033A0]" />
-            <h2 className="text-lg font-semibold tracking-tight text-slate-900">
+            <PieChart className="size-4 text-bdb-blue" />
+            <h2 className="text-subtitulo font-semibold tracking-tight text-slate-900">
               Distribución por Estado
             </h2>
           </div>
-          <p className="mt-1 text-xs uppercase tracking-wider text-slate-500">
+          <p className="mt-1 text-etiqueta uppercase tracking-wider text-slate-500">
             Alertas vivas por fase
           </p>
         </div>
@@ -116,10 +116,10 @@ export function StateDistributionCard({ compact }: { compact?: boolean }) {
         >
           <div className="grid size-24 place-items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-center">
             <div>
-              <p className="font-mono-jetbrains text-2xl font-bold text-slate-900">
+              <p className="font-mono-jetbrains text-titulo font-bold text-slate-900">
                 {formatNumber(metrics.totalAlerts)}
               </p>
-              <p className="text-[10px] uppercase tracking-wider text-slate-500">
+              <p className="text-etiqueta uppercase tracking-wider text-slate-500">
                 total
               </p>
             </div>
@@ -135,7 +135,7 @@ export function StateDistributionCard({ compact }: { compact?: boolean }) {
                 : 0;
 
             return (
-              <div key={phase} className="flex items-center gap-3 text-sm">
+              <div key={phase} className="flex items-center gap-3 text-etiqueta-fuerte">
                 <span
                   className="size-2.5 rounded-full"
                   style={{ backgroundColor: phaseColors[phase] }}
@@ -143,10 +143,10 @@ export function StateDistributionCard({ compact }: { compact?: boolean }) {
                 <span className="min-w-0 flex-1 truncate text-[var(--text-secondary)]">
                   {phaseLabels[phase]}
                 </span>
-                <span className="font-mono-jetbrains text-xs text-[var(--text-primary)]">
+                <span className="font-mono-jetbrains text-etiqueta text-[var(--text-primary)]">
                   {count}
                 </span>
-                <span className="w-9 text-right font-mono-jetbrains text-xs text-[var(--text-muted)]">
+                <span className="w-9 text-right font-mono-jetbrains text-etiqueta text-[var(--text-muted)]">
                   {percent}%
                 </span>
               </div>

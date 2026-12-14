@@ -83,8 +83,8 @@ function ChartTooltip({ active, payload, label }: ChartTooltipProps) {
 
   return (
     <div className="rounded-lg border border-slate-200 bg-white p-3 shadow-sm">
-      {label ? <p className="text-sm font-semibold text-slate-900">{label}</p> : null}
-      <p className="font-mono-jetbrains text-sm text-[#0033A0]">{formatNumber(Number(value))}</p>
+      {label ? <p className="text-etiqueta-fuerte font-semibold text-slate-900">{label}</p> : null}
+      <p className="font-mono-jetbrains text-etiqueta-fuerte text-bdb-blue">{formatNumber(Number(value))}</p>
     </div>
   );
 }
@@ -112,8 +112,8 @@ function PanelCard({
       transition={{ duration: 0.3, ease: "easeOut", delay }}
     >
       <div className="mb-4">
-        <h3 className="text-lg font-semibold tracking-tight text-[var(--text-primary)]">{title}</h3>
-        {subtitle ? <p className="mt-1 text-xs text-[var(--text-secondary)]">{subtitle}</p> : null}
+        <h3 className="text-subtitulo font-semibold tracking-tight text-[var(--text-primary)]">{title}</h3>
+        {subtitle ? <p className="mt-1 text-etiqueta text-[var(--text-secondary)]">{subtitle}</p> : null}
       </div>
       {children}
     </motion.article>
@@ -123,18 +123,18 @@ function PanelCard({
 function BottomMetric({ label, value, trend }: { label: string; value: string; trend: string }) {
   return (
     <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-      <p className="text-xs uppercase tracking-wider text-[var(--text-muted)]">{label}</p>
-      <p className="mt-1.5 font-mono-jetbrains text-base font-bold text-[var(--text-primary)]">{value}</p>
-      <p className="mt-1 text-xs text-[#0033A0]">{trend}</p>
+      <p className="text-etiqueta uppercase tracking-wider text-[var(--text-muted)]">{label}</p>
+      <p className="mt-1.5 font-mono-jetbrains text-texto font-bold text-[var(--text-primary)]">{value}</p>
+      <p className="mt-1 text-etiqueta text-bdb-blue">{trend}</p>
     </div>
   );
 }
 
 function StatusLegend() {
   return (
-    <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+    <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
       {statusData.map((item) => (
-        <div key={item.name} className="flex items-center gap-3 text-sm text-[var(--text-secondary)]">
+        <div key={item.name} className="flex items-center gap-3 text-etiqueta-fuerte text-[var(--text-secondary)]">
           <span className="size-3 rounded-full" style={{ backgroundColor: item.fill }} />
           <span className="flex-1">{item.name}</span>
           <span className="font-mono-jetbrains text-[var(--text-muted)]">{item.value}%</span>
@@ -188,10 +188,10 @@ export default function VolumetricsChart() {
     <section className="w-full">
       <div className="mb-5">
         <div className="flex items-center gap-2">
-          <BarChart3 className="size-4 text-[#0033A0]" />
-          <h2 className="text-lg font-semibold tracking-tight text-slate-900">Volumetría y Analytics</h2>
+          <BarChart3 className="size-4 text-bdb-blue" />
+          <h2 className="text-subtitulo font-semibold tracking-tight text-slate-900">Volumetría y Analytics</h2>
         </div>
-        <p className="mt-1 text-xs uppercase tracking-wider text-slate-500">Métricas operativas del proceso antifraude</p>
+        <p className="mt-1 text-etiqueta uppercase tracking-wider text-slate-500">Métricas operativas del proceso antifraude</p>
       </div>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
@@ -200,8 +200,8 @@ export default function VolumetricsChart() {
             <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0}>
               <BarChart data={franchiseData} margin={{ top: 4, right: 4, left: -8, bottom: -4 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke={chartGrid} />
-                <XAxis dataKey="name" tick={{ fill: chartTick, fontSize: 12, fontFamily: monoFont }} axisLine={{ stroke: chartAxis }} tickLine={false} />
-                <YAxis tickFormatter={(value) => formatNumber(Number(value))} tick={{ fill: chartTick, fontSize: 12, fontFamily: monoFont }} axisLine={{ stroke: chartAxis }} tickLine={false} />
+                <XAxis dataKey="name" tick={{ fill: chartTick, fontSize: 13, fontFamily: monoFont }} axisLine={{ stroke: chartAxis }} tickLine={false} />
+                <YAxis width={76} tickFormatter={(value) => formatNumber(Number(value))} tick={{ fill: chartTick, fontSize: 13, fontFamily: monoFont }} axisLine={{ stroke: chartAxis }} tickLine={false} />
                 <Tooltip content={<ChartTooltip />} cursor={{ fill: "rgba(148, 163, 184, 0.08)" }} />
                 <Bar dataKey="value" radius={[6, 6, 0, 0]} isAnimationActive animationDuration={1500} animationEasing="ease-out">
                   {franchiseData.map((entry) => (
@@ -239,8 +239,8 @@ export default function VolumetricsChart() {
               </ResponsiveContainer>
 
               <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-                <div className="font-mono-jetbrains text-3xl font-bold text-[var(--text-primary)]">700K</div>
-                <div className="text-xs text-[var(--text-secondary)]">alertas/mes</div>
+                <div className="font-mono-jetbrains text-titulo font-bold text-[var(--text-primary)]">700K</div>
+                <div className="text-etiqueta text-[var(--text-secondary)]">alertas/mes</div>
               </div>
             </ChartMountGate>
 
@@ -259,10 +259,10 @@ export default function VolumetricsChart() {
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" stroke={chartGrid} />
-                <XAxis dataKey="mes" tick={{ fill: chartTick, fontSize: 12, fontFamily: monoFont }} axisLine={{ stroke: chartAxis }} tickLine={false} />
-                <YAxis tickFormatter={(value) => formatNumber(Number(value))} tick={{ fill: chartTick, fontSize: 12, fontFamily: monoFont }} axisLine={{ stroke: chartAxis }} tickLine={false} />
+                <XAxis dataKey="mes" tick={{ fill: chartTick, fontSize: 13, fontFamily: monoFont }} axisLine={{ stroke: chartAxis }} tickLine={false} />
+                <YAxis width={76} tickFormatter={(value) => formatNumber(Number(value))} tick={{ fill: chartTick, fontSize: 13, fontFamily: monoFont }} axisLine={{ stroke: chartAxis }} tickLine={false} />
                 <Tooltip content={<ChartTooltip />} />
-                <Legend iconType="circle" wrapperStyle={{ color: chartTick, fontSize: 12, paddingBottom: 8 }} />
+                <Legend iconType="circle" wrapperStyle={{ color: chartTick, fontSize: 13, paddingBottom: 8 }} />
                 <Area type="monotone" dataKey="recibidas" name="Recibidas" stroke="#71717a" fill="#71717a1a" strokeWidth={2} isAnimationActive animationDuration={1500} />
                 <Area type="monotone" dataKey="gestionadas" name="Gestionadas" stroke="#0033A0" fill="url(#gradientBdb)" strokeWidth={3} isAnimationActive animationDuration={1500} />
               </AreaChart>
@@ -275,11 +275,11 @@ export default function VolumetricsChart() {
             <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0}>
               <RadarChart data={radarData} outerRadius="75%">
                 <PolarGrid stroke={chartGrid} />
-                <PolarAngleAxis dataKey="eje" tick={{ fill: chartTick, fontSize: 12, fontFamily: monoFont }} />
-                <PolarRadiusAxis angle={30} domain={[0, 100]} tick={{ fill: "#71717a", fontSize: 11, fontFamily: monoFont }} />
+                <PolarAngleAxis dataKey="eje" tick={{ fill: chartTick, fontSize: 13, fontFamily: monoFont }} />
+                <PolarRadiusAxis angle={30} domain={[0, 100]} tick={{ fill: "#71717a", fontSize: 13, fontFamily: monoFont }} />
                 <Radar name="Actual" dataKey="actual" stroke="#ef4444" fill="#ef4444" fillOpacity={0.2} strokeWidth={2} isAnimationActive animationDuration={1500} />
                 <Radar name="Automatizado" dataKey="automatizado" stroke="#0033A0" fill="#0033A0" fillOpacity={0.2} strokeWidth={2} isAnimationActive animationDuration={1500} />
-                <Legend iconType="circle" wrapperStyle={{ color: chartTick, fontSize: 12, paddingTop: 8 }} />
+                <Legend iconType="circle" wrapperStyle={{ color: chartTick, fontSize: 13, paddingTop: 8 }} />
               </RadarChart>
             </ResponsiveContainer>
           </ChartMountGate>

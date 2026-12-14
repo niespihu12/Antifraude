@@ -9,10 +9,10 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { motion } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
 
 import { filterLabels, useSimulation } from "@/context/simulation-context";
 import { formatNumber } from "@/lib/utils";
+import { textoDelta, useCifraAnimada } from "@/ux-base/cifraAnimada";
 
 type KpiTheme = "cyan" | "red" | "amber" | "blue" | "emerald";
 
@@ -46,47 +46,13 @@ const cardVariants = {
   },
 } as const;
 
-function useCountUp(target: number, duration: number) {
-  const [value, setValue] = useState(0);
-  const previous = useRef(0);
-
-  useEffect(() => {
-    const start = previous.current;
-    const delta = target - start;
-    let frame = 0;
-    let startTime = 0;
-
-    const step = (timestamp: number) => {
-      if (!startTime) {
-        startTime = timestamp;
-      }
-
-      const elapsed = timestamp - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setValue(Math.round(start + delta * eased));
-
-      if (progress < 1) {
-        frame = window.requestAnimationFrame(step);
-      }
-    };
-
-    frame = window.requestAnimationFrame(step);
-    previous.current = target;
-
-    return () => window.cancelAnimationFrame(frame);
-  }, [target, duration]);
-
-  return value;
-}
-
 function themeClasses(tone: KpiTheme) {
   switch (tone) {
     case "cyan":
       return {
         glow: "",
-        circle: "bg-blue-100 text-[#0033A0]",
-        icon: "text-[#0033A0]",
+        circle: "bg-blue-100 text-bdb-blue",
+        icon: "text-bdb-blue",
       };
     case "red":
       return {
@@ -154,10 +120,10 @@ function TrendBadge({ status, text }: { status: KpiCardData["status"]; text: str
   if (status === "bad") {
     return (
       <div className="flex flex-col items-end gap-0.5">
-        <span className="text-xs text-red-600">
+        <span className="text-etiqueta text-red-600">
           {arrow} {percentage}
         </span>
-        <span className="text-[10px] text-slate-500">{text}</span>
+        <span className="text-etiqueta text-slate-500">{text}</span>
       </div>
     );
   }
@@ -165,20 +131,20 @@ function TrendBadge({ status, text }: { status: KpiCardData["status"]; text: str
   if (status === "warning") {
     return (
       <div className="flex flex-col items-end gap-0.5">
-        <span className="text-xs text-amber-600">
+        <span className="text-etiqueta text-amber-600">
           {arrow} {percentage}
         </span>
-        <span className="text-[10px] text-slate-500">{text}</span>
+        <span className="text-etiqueta text-slate-500">{text}</span>
       </div>
     );
   }
 
   return (
     <div className="flex flex-col items-end gap-0.5">
-      <span className="text-xs text-emerald-600">
+      <span className="text-etiqueta text-emerald-600">
         {arrow} {percentage}
       </span>
-      <span className="text-[10px] text-slate-500">{text}</span>
+      <span className="text-etiqueta text-slate-500">{text}</span>
     </div>
   );
 }
@@ -294,8 +260,8 @@ function KpiCardItem({
 }) {
   const Icon = card.icon;
   const colors = themeClasses(card.tone);
-  const count = useCountUp(card.value, 1500);
-  const displayValue = `${formatNumber(count)}${card.suffix ?? ""}`;
+  const texto = `${formatNumber(card.value)}${card.suffix ?? ""}`;
+  const anim = useCifraAnimada(texto, card.value);
 
   return (
     <motion.article
@@ -308,11 +274,21 @@ function KpiCardItem({
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2">
             <div className={`flex size-9 items-center justify-center rounded-full ${colors.circle}`}>
-              <Icon className={`size-4 ${colors.icon}`} />
+              <Icon className={`size-4 ${colors.icon}`} aria-hidden />
             </div>
-            <p className="text-xs font-medium text-[var(--text-secondary)]">{card.label}</p>
+            <p className="text-etiqueta font-medium text-[var(--text-secondary)]">{card.label}</p>
           </div>
-          <p className="mt-3 font-mono-jetbrains text-3xl font-bold text-[var(--text-primary)]" data-kpi-value={card.label}>{displayValue}</p>
+          <p
+            className={`ux-cifra-base cifra relative mt-3 inline-block rounded-md font-mono-jetbrains text-titulo font-bold text-[var(--text-primary)] ${anim.resaltada ? "ux-cifra-resaltada" : ""}`}
+            data-kpi-value={card.label}
+          >
+            {anim.texto}
+            {anim.delta !== null ? (
+              <span className="ux-delta" aria-hidden>
+                {textoDelta(anim.delta, texto)}
+              </span>
+            ) : null}
+          </p>
           <div className="mt-1">
             <TrendBadge status={card.status} text={card.trend} />
           </div>

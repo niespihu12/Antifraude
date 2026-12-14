@@ -51,7 +51,7 @@ function getStatusClasses(status: EstadoAlerta) {
     case EstadoAlerta.WHATSAPP_ENVIADO:
       return "bg-emerald-100 text-emerald-700";
     case EstadoAlerta.ESPERANDO_CLIENTE:
-      return "bg-blue-100 text-[#0033A0]";
+      return "bg-blue-100 text-bdb-blue";
     case EstadoAlerta.BLOQUEO_PREVENTIVO:
       return "bg-red-100 text-red-700";
     case EstadoAlerta.DESBLOQUEADO:
@@ -60,7 +60,7 @@ function getStatusClasses(status: EstadoAlerta) {
       return "border border-red-200 bg-red-100 text-red-700";
     case EstadoAlerta.TIPIFICADO:
     default:
-      return "bg-blue-100 text-[#0033A0]";
+      return "bg-blue-100 text-bdb-blue";
   }
 }
 
@@ -134,22 +134,22 @@ function AlertRow({
       exit={{ opacity: 0, y: 10 }}
       transition={{ duration: 0.3, ease: "easeOut" }}
       data-alert-id={alert.id}
-      className={`grid grid-cols-[140px_120px_160px_140px_180px_160px_100px_120px] items-center border-b border-[var(--border-subtle)] px-3 py-2 text-sm text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-hover)] ${
+      className={`grid grid-cols-[minmax(0,140fr)_minmax(0,120fr)_minmax(0,170fr)_minmax(0,140fr)_minmax(0,170fr)_minmax(0,160fr)_minmax(0,100fr)_minmax(0,120fr)] gap-x-2 items-center border-b border-[var(--border-subtle)] px-3 py-2 text-etiqueta-fuerte text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-hover)] ${
         flash ? "bg-blue-50" : "bg-white"
       } ${ageMinutes > 30 ? "opacity-60" : "opacity-100"}`}
     >
-      <div className="font-mono-jetbrains text-[var(--text-primary)]">{alert.id}</div>
+      <div className="cifra text-[var(--text-primary)]">{alert.id}</div>
       <div>
         <FranchiseBadge franquicia={alert.franquicia} />
       </div>
-      <div className="font-mono-jetbrains text-[var(--text-secondary)]">{alert.tarjeta}</div>
-      <div className="font-mono-jetbrains text-[var(--text-primary)]">{formatCOP(alert.monto)}</div>
-      <div className="font-medium text-[var(--text-primary)]">{alert.cliente}</div>
+      <div className="cifra text-[var(--text-secondary)]">{alert.tarjeta}</div>
+      <div className="cifra text-[var(--text-primary)]">{formatCOP(alert.monto)}</div>
+      <div className="min-w-0 break-words font-medium text-[var(--text-primary)]">{alert.cliente}</div>
       <div>
         <StatusBadge status={alert.estado} flashToken={alert.flashToken} />
       </div>
-      <div className="font-mono-jetbrains text-[var(--text-secondary)]">{alert.tiempo}</div>
-      <div className="text-[var(--text-muted)]">{alert.area}</div>
+      <div className="cifra text-[var(--text-secondary)]">{alert.tiempo}</div>
+      <div className="min-w-0 break-words text-[var(--text-muted)]">{alert.area}</div>
     </motion.div>
   );
 }
@@ -173,7 +173,7 @@ function AlertCard({
       exit={{ opacity: 0, y: 10 }}
       transition={{ duration: 0.3, ease: "easeOut" }}
       data-alert-id={alert.id}
-      className={`rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 text-sm text-[var(--text-secondary)] ${
+      className={`rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 text-etiqueta-fuerte text-[var(--text-secondary)] ${
         flash ? "bg-blue-50" : "bg-white"
       } ${ageMinutes > 30 ? "opacity-60" : "opacity-100"}`}
     >
@@ -182,7 +182,7 @@ function AlertCard({
         <StatusBadge status={alert.estado} flashToken={alert.flashToken} />
       </div>
 
-      <div className="mt-3 grid gap-2 text-xs text-[var(--text-secondary)]">
+      <div className="mt-3 grid gap-2 text-etiqueta text-[var(--text-secondary)]">
         <div>
           <span className="text-[var(--text-muted)]">Franquicia: </span>
           <FranchiseBadge franquicia={alert.franquicia} />
@@ -220,14 +220,14 @@ export function AlertsTable() {
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <Monitor className="size-4 text-[#0033A0]" />
-            <h2 className="text-lg font-semibold tracking-tight text-slate-900">
+            <Monitor className="size-4 text-bdb-blue" />
+            <h2 className="text-subtitulo font-semibold tracking-tight text-slate-900">
               Alertas del contexto
             </h2>
           </div>
-          <p className="mt-1 text-xs uppercase tracking-wider text-slate-500">
+          <p className="mt-1 text-etiqueta uppercase tracking-wider text-slate-500">
             Filtro activo:{" "}
-            <span className="font-mono-jetbrains text-[#0033A0]">
+            <span className="font-mono-jetbrains text-bdb-blue">
               {filterLabels[activeFilter]}
             </span>
           </p>
@@ -238,7 +238,7 @@ export function AlertsTable() {
       </div>
 
       <div className="hidden overflow-hidden rounded-lg border border-[var(--border-subtle)] lg:block">
-        <div className="grid grid-cols-[140px_120px_160px_140px_180px_160px_100px_120px] border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+        <div className="grid grid-cols-[minmax(0,140fr)_minmax(0,120fr)_minmax(0,170fr)_minmax(0,140fr)_minmax(0,170fr)_minmax(0,160fr)_minmax(0,100fr)_minmax(0,120fr)] gap-x-2 border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-2 text-etiqueta font-semibold uppercase tracking-wider text-[var(--text-muted)]">
           <div>Alerta ID</div>
           <div>Franquicia</div>
           <div>Tarjeta</div>
@@ -268,7 +268,7 @@ export function AlertsTable() {
         </motion.div>
       </div>
 
-      <div className="mt-4 flex items-center justify-between gap-4 text-xs text-[var(--text-muted)]">
+      <div className="mt-4 flex items-center justify-between gap-4 text-etiqueta text-[var(--text-muted)]">
         <p>
           Mostrando <span className="font-mono-jetbrains">{formatNumber(alerts.length)}</span> de{" "}
           <span className="font-mono-jetbrains">{formatNumber(allAlertCount)}</span> alertas vivas

@@ -39,19 +39,19 @@ export function GlobalFilters({ compact = false }: { compact?: boolean }) {
     >
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <p className="text-sm font-semibold text-[var(--text-primary)]">
+          <p className="text-etiqueta-fuerte font-semibold text-[var(--text-primary)]">
             Filtro global de simulación
           </p>
-          <p className="text-xs uppercase tracking-wider text-[var(--text-muted)]">
+          <p className="text-etiqueta uppercase tracking-wider text-[var(--text-muted)]">
             KPIs, pipeline y tabla sincronizados
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 text-xs">
+        <div className="flex flex-wrap items-center gap-2 text-etiqueta">
           <span className="badge-compact rounded bg-[var(--bg-elevated)] font-mono-jetbrains text-[var(--text-secondary)]">
             tick {formatNumber(tick)}
           </span>
-          <span className="badge-compact rounded bg-blue-100 font-mono-jetbrains text-[#0033A0]">
+          <span className="badge-compact rounded bg-blue-100 font-mono-jetbrains text-bdb-blue">
             {speed}x
           </span>
           <span
@@ -65,7 +65,7 @@ export function GlobalFilters({ compact = false }: { compact?: boolean }) {
             onClick={toggleRunning}
             className="badge-compact inline-flex items-center gap-1 rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-hover)]"
           >
-            {isRunning ? <Pause className="size-3" /> : <Play className="size-3" />}
+            {isRunning ? <Pause className="size-3" aria-hidden /> : <Play className="size-3" aria-hidden />}
             {isRunning ? "Pausar" : "Reanudar"}
           </button>
         </div>
@@ -81,9 +81,10 @@ export function GlobalFilters({ compact = false }: { compact?: boolean }) {
               type="button"
               onClick={() => setActiveFilter(filter)}
               data-filter={filter}
+              aria-pressed={isActive}
               className={`badge-compact rounded border transition-all duration-150 active:scale-95 ${
                 isActive
-                  ? "border-blue-200 bg-blue-100 text-[#0033A0]"
+                  ? "border-blue-200 bg-blue-100 text-bdb-blue"
                   : "border-slate-200 bg-slate-100 text-slate-600 hover:bg-slate-200"
               }`}
             >
@@ -94,7 +95,7 @@ export function GlobalFilters({ compact = false }: { compact?: boolean }) {
       </div>
 
       {!compact ? (
-        <div className="mt-3 grid grid-cols-2 gap-3 text-xs text-[var(--text-muted)] sm:grid-cols-4">
+        <div className="mt-3 grid grid-cols-2 gap-3 text-etiqueta text-[var(--text-muted)] sm:grid-cols-4">
           <span>
             Recibidas:{" "}
             <span className="font-mono-jetbrains text-[var(--text-primary)]">

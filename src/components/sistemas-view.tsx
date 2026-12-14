@@ -81,7 +81,7 @@ const systems: SystemDefinition[] = [
     monthlyVolume: "700.000 consultas/mes",
     metricLabel: "Consultas hoy",
     load: 86,
-    tone: "bg-blue-100 text-[#0033A0]",
+    tone: "bg-blue-100 text-bdb-blue",
     predicate: (alert) => alert.fase === "identificacion" || alert.fase === "registro",
   },
   {
@@ -125,8 +125,8 @@ function SystemCard({ system, isOffline }: { system: SystemDefinition; isOffline
             <Icon className="size-5" />
           </div>
           <div>
-            <h2 className="text-lg font-semibold tracking-tight text-slate-900">{system.name}</h2>
-            <p className="text-xs uppercase tracking-wider text-slate-500">
+            <h2 className="text-subtitulo font-semibold tracking-tight text-slate-900">{system.name}</h2>
+            <p className="text-etiqueta uppercase tracking-wider text-slate-500">
               {system.description}
             </p>
           </div>
@@ -143,44 +143,44 @@ function SystemCard({ system, isOffline }: { system: SystemDefinition; isOffline
       </div>
 
       {isOffline ? (
-        <div className="mt-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-center text-sm text-red-700">
+        <div className="mt-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-center text-etiqueta-fuerte text-red-700">
           Sistema temporalmente no disponible
         </div>
       ) : (
         <>
           <div className="mt-5 grid grid-cols-2 gap-3">
             <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-              <p className="text-xs uppercase tracking-wider text-slate-500">
+              <p className="text-etiqueta uppercase tracking-wider text-slate-500">
                 {system.metricLabel}
               </p>
-              <p className="mt-1 font-mono-jetbrains text-lg font-bold text-slate-900">
+              <p className="mt-1 font-mono-jetbrains text-subtitulo font-bold text-slate-900">
                 {formatNumber(simulatedToday)}
               </p>
             </div>
             <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-              <p className="text-xs uppercase tracking-wider text-slate-500">
+              <p className="text-etiqueta uppercase tracking-wider text-slate-500">
                 Tiempo promedio
               </p>
-              <p className="mt-1 font-mono-jetbrains text-lg font-bold text-slate-900">
+              <p className="mt-1 font-mono-jetbrains text-subtitulo font-bold text-slate-900">
                 {avgSeconds}s
               </p>
             </div>
           </div>
 
           <div className="mt-4 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3">
-            <div className="flex items-center justify-between gap-3 text-xs">
+            <div className="flex items-center justify-between gap-3 text-etiqueta">
               <span className="uppercase tracking-wider text-slate-500">Carga simulada</span>
               <span className="font-mono-jetbrains text-slate-600">{system.load}%</span>
             </div>
             <div className="mt-2 h-1.5 rounded-full bg-slate-200">
               <div
-                className="h-full rounded-full bg-[#0033A0]"
+                className="h-full rounded-full bg-bdb-blue"
                 style={{ width: `${system.load}%` }}
               />
             </div>
           </div>
 
-          <div className="mt-4 flex items-center justify-between gap-3 text-xs text-slate-500">
+          <div className="mt-4 flex items-center justify-between gap-3 text-etiqueta text-slate-500">
             <span>{system.monthlyVolume}</span>
             <span className="font-mono-jetbrains">
               {lastLog ? formatBogotaTime(lastLog.timestamp) : "--:--:--"}
@@ -189,8 +189,8 @@ function SystemCard({ system, isOffline }: { system: SystemDefinition; isOffline
 
           <div className="mt-4">
             <div className="mb-2 flex items-center gap-2">
-              <MessageCircle className="size-3.5 text-[#0033A0]" />
-              <p className="text-xs uppercase tracking-wider text-slate-500">
+              <MessageCircle className="size-3.5 text-bdb-blue" />
+              <p className="text-etiqueta uppercase tracking-wider text-slate-500">
                 Últimas alertas procesadas
               </p>
             </div>
@@ -199,14 +199,14 @@ function SystemCard({ system, isOffline }: { system: SystemDefinition; isOffline
                 recent.map((alert) => (
                   <div
                     key={`${system.id}-${alert.id}`}
-                    className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs"
+                    className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-white px-3 py-2 text-etiqueta"
                   >
                     <span className="font-mono-jetbrains text-slate-900">{alert.id}</span>
                     <span className="truncate text-slate-600">{alert.estado}</span>
                   </div>
                 ))
               ) : (
-                <div className="rounded-lg border border-dashed border-[var(--border-subtle)] px-3 py-3 text-xs text-slate-500">
+                <div className="rounded-lg border border-dashed border-[var(--border-subtle)] px-3 py-3 text-etiqueta text-slate-500">
                   Sin actividad para el filtro operativo actual.
                 </div>
               )}
@@ -236,12 +236,12 @@ export function SistemasView() {
     <div className="space-y-5">
       <div>
         <div className="flex items-center gap-2">
-          <Server className="size-4 text-[#0033A0]" />
-          <h1 className="text-lg font-semibold tracking-tight text-slate-900">
+          <Server className="size-4 text-bdb-blue" />
+          <h1 className="text-subtitulo font-semibold tracking-tight text-slate-900">
             Monitoreo de Sistemas
           </h1>
         </div>
-        <p className="mt-1 text-xs uppercase tracking-wider text-slate-500">
+        <p className="mt-1 text-etiqueta uppercase tracking-wider text-slate-500">
           Estado en tiempo real de los aplicativos de la plataforma
         </p>
       </div>
@@ -257,9 +257,9 @@ export function SistemasView() {
               key={system.id}
               type="button"
               onClick={() => setActiveTab(system.id)}
-              className={`inline-flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium transition-all ${
+              className={`inline-flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-etiqueta font-medium transition-all ${
                 active
-                  ? "bg-[#0033A0] text-white"
+                  ? "bg-bdb-blue text-white"
                   : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
               }`}
             >

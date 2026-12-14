@@ -217,11 +217,11 @@ function PhaseTooltip({
       className={
         isMobile
           ? "mt-4 w-full rounded-lg border border-slate-200 bg-white p-3 shadow-sm"
-          : "absolute left-1/2 top-full z-20 mt-3 w-72 -translate-x-1/2 rounded-lg border border-slate-200 bg-white p-3 shadow-md"
+          : "absolute left-0 top-full z-20 mt-3 w-full min-w-56 rounded-lg border border-slate-200 bg-white p-3 shadow-md"
       }
     >
-      <p className="text-sm font-semibold text-[var(--text-primary)]">{phase.fullName}</p>
-      <div className="mt-2 space-y-1.5 text-sm text-[var(--text-secondary)]">
+      <p className="text-etiqueta-fuerte font-semibold text-[var(--text-primary)]">{phase.fullName}</p>
+      <div className="mt-2 space-y-1.5 text-etiqueta-fuerte text-[var(--text-secondary)]">
         <div>
           <span className="text-[var(--text-muted)]">Aplicativos: </span>
           {phase.apps.join(" · ")}
@@ -237,7 +237,7 @@ function PhaseTooltip({
         {latestAlertId ? (
           <div>
             <span className="text-[var(--text-muted)]">Última alerta: </span>
-            <span className="font-mono-jetbrains text-[#0033A0]">{latestAlertId}</span>
+            <span className="font-mono-jetbrains text-bdb-blue">{latestAlertId}</span>
           </div>
         ) : null}
         <div className="text-[var(--primary-300)]">{phase.tooltip}</div>
@@ -313,11 +313,11 @@ function PhaseNode({
       <div className="flex size-12 items-center justify-center rounded-full" style={{ backgroundColor: iconWrap }}>
         <Icon className="size-7" style={{ color: iconColor }} />
       </div>
-      <p className="mt-3 text-sm font-semibold uppercase tracking-wider" style={{ color: iconColor }}>
+      <p className="mt-3 text-etiqueta-fuerte font-semibold uppercase tracking-wider" style={{ color: iconColor }}>
         {phase.title}
       </p>
-      <p className="mt-1.5 font-mono-jetbrains text-2xl font-bold text-[var(--text-primary)]">{formatNumber(countValue)}</p>
-      <p className="text-xs text-[var(--text-secondary)]">alertas activas</p>
+      <p className="mt-1.5 font-mono-jetbrains text-titulo font-bold text-[var(--text-primary)]">{formatNumber(countValue)}</p>
+      <p className="text-etiqueta text-[var(--text-secondary)]">alertas activas</p>
 
       <AnimatePresence>
         {isActive && (
@@ -410,20 +410,21 @@ export function AlertPipeline() {
       <div className="flex flex-col gap-4 border-b border-[var(--border-subtle)] pb-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-col gap-3">
           <div className="flex items-center gap-2">
-            <Eye className="size-4 text-[#0033A0]" />
-            <h2 className="text-lg font-semibold tracking-tight text-slate-900">Pipeline de alertas</h2>
+            <Eye className="size-4 text-bdb-blue" />
+            <h2 className="text-subtitulo font-semibold tracking-tight text-slate-900">Pipeline de alertas</h2>
           </div>
-          <div className="flex items-center gap-3 text-sm">
+          <div className="flex items-center gap-3 text-etiqueta-fuerte">
             <span className="text-[var(--text-secondary)]">Proceso Actual (Manual)</span>
             <button
               type="button"
               aria-pressed={isToBe}
+              aria-label="Ver el proceso automatizado (To-Be)"
               onClick={() => setSpeed(isToBe ? 1 : 5)}
               className="relative h-7 w-14 rounded-full border border-[var(--border-default)] bg-[var(--bg-elevated)] transition-all duration-300 active:scale-95"
             >
               <span
                 className={`absolute left-1 top-1 h-5 w-5 rounded-full bg-white transition-transform duration-300 ${
-                  isToBe ? "translate-x-7 bg-[#0033A0]" : "translate-x-0 bg-slate-300"
+                  isToBe ? "translate-x-7 bg-bdb-blue" : "translate-x-0 bg-slate-300"
                 }`}
               />
             </button>
@@ -431,7 +432,7 @@ export function AlertPipeline() {
           </div>
         </div>
 
-        <p className={`text-sm font-semibold ${cycleTone}`}>
+        <p className={`text-etiqueta-fuerte font-semibold ${cycleTone}`}>
           Tiempo ciclo promedio: <span className="font-mono-jetbrains">{cycleValue}</span>
         </p>
       </div>
@@ -474,7 +475,7 @@ export function AlertPipeline() {
                 >
                   <div className="absolute inset-0 rounded-full bg-slate-200" />
                   <motion.div
-                    className="absolute inset-0 rounded-full bg-[#0033A0]/15"
+                    className="absolute inset-0 rounded-full bg-bdb-blue/15"
                     variants={pulseVariants}
                     animate="animate"
                   />

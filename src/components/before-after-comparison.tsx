@@ -65,7 +65,7 @@ function ListItem({
     >
       {isFuture ? <Check className="size-4 shrink-0 text-emerald-600" /> : <X className="size-4 shrink-0 text-red-600" />}
       <span className="flex-1 text-slate-600">{label}</span>
-      <span className={`font-mono-jetbrains ${isFuture ? "text-emerald-700" : "text-red-700"}`}>{value}</span>
+      <span className={`${/\d/.test(value) && value.length <= 20 ? "cifra" : ""} max-w-[55%] text-right font-mono-jetbrains ${isFuture ? "text-emerald-700" : "text-red-700"}`}>{value}</span>
     </motion.li>
   );
 }
@@ -88,8 +88,8 @@ function ComparisonColumn({
   return (
     <motion.div
       className={`rounded-xl border p-4 ${accent}`}
-      initial={future ? { opacity: 0, x: 12 } : { opacity: 0, x: -12 }}
-      whileInView={{ opacity: 1, x: 0 }}
+      initial={{ opacity: 0, y: 12 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.35 }}
       transition={{ duration: 0.3, ease: "easeOut", delay: future ? 0.1 : 0 }}
     >
@@ -99,7 +99,7 @@ function ComparisonColumn({
             {icon}
           </div>
           <div>
-            <h3 className={`text-lg font-bold tracking-tight ${future ? "text-emerald-700" : "text-red-700"}`}>{title}</h3>
+            <h3 className={`text-subtitulo font-bold tracking-tight ${future ? "text-emerald-700" : "text-red-700"}`}>{title}</h3>
           </div>
         </div>
 
@@ -123,16 +123,28 @@ function ComparisonColumn({
   );
 }
 
+/** C10 · Titular con la diferencia principal, armado con las cifras que ya están en las dos listas. */
+const TIEMPO = "Tiempo de respuesta promedio";
+const tiempoHoy = currentItems.find(([etiqueta]) => etiqueta === TIEMPO)?.[1];
+const tiempoAion = futureItems.find(([etiqueta]) => etiqueta === TIEMPO)?.[1];
+
 export function BeforeAfterComparison() {
   return (
     <section className="mx-auto max-w-6xl">
       <div className="mb-5 text-center">
         <div className="inline-flex items-center justify-center gap-2">
           <CheckCircle2 className="size-4 text-emerald-600" />
-          <h2 className="text-lg font-semibold tracking-tight text-slate-900">Impacto de la Automatización</h2>
+          <h2 className="text-subtitulo font-semibold tracking-tight text-slate-900">Impacto de la Automatización</h2>
         </div>
-        <p className="mt-1 text-xs uppercase tracking-wider text-slate-500">Antes vs después operativo</p>
+        <p className="mt-1 text-etiqueta uppercase tracking-wider text-slate-500">Antes vs después operativo</p>
       </div>
+
+      {tiempoHoy && tiempoAion ? (
+        <p className="mb-5 text-center text-subtitulo font-semibold text-slate-900">
+          {TIEMPO}: de <span className="cifra text-red-700">{tiempoHoy}</span> a{" "}
+          <span className="cifra text-emerald-700">{tiempoAion}</span>
+        </p>
+      ) : null}
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <ComparisonColumn

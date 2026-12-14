@@ -171,7 +171,7 @@ function PhaseNode({
           isDone
             ? "border-emerald-300 bg-emerald-50 text-emerald-600"
             : isActive
-              ? `border-blue-300 bg-blue-50 text-[#0033A0] ${phaseBorder(phase.color)}`
+              ? `border-blue-300 bg-blue-50 text-bdb-blue ${phaseBorder(phase.color)}`
               : "border-slate-200 bg-slate-50 text-slate-400"
         }`}
       >
@@ -200,8 +200,8 @@ function PhaseNode({
       </motion.div>
 
       {/* Label */}
-      <span className={`text-[11px] font-semibold transition-colors duration-500 text-center leading-tight ${
-        isDone ? "text-emerald-700" : isActive ? "text-[#0033A0]" : "text-slate-400"
+      <span className={`text-etiqueta font-semibold transition-colors duration-500 text-center leading-tight ${
+        isDone ? "text-emerald-700" : isActive ? "text-bdb-blue" : "text-slate-400"
       }`}>
         {phase.shortLabel}
       </span>
@@ -211,7 +211,7 @@ function PhaseNode({
         <motion.span
           initial={{ opacity: 0, y: -4 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-[10px] text-slate-500 text-center leading-tight"
+          className="text-etiqueta text-slate-500 text-center leading-tight"
         >
           {phase.appLabel}
         </motion.span>
@@ -228,11 +228,11 @@ function Connector({ active }: { active: boolean }) {
   return (
     <div className="relative flex h-0.5 w-10 items-center self-start mt-5 shrink-0">
       <div className={`h-full w-full rounded-full transition-colors duration-500 ${
-        active ? "bg-[#0033A0]" : "bg-slate-200"
+        active ? "bg-bdb-blue" : "bg-slate-200"
       }`}>
         {active && (
           <motion.div
-            className="h-full w-6 rounded-full bg-[#1e4db3]"
+            className="h-full w-6 rounded-full bg-bdb-blue-light"
             animate={{ x: [0, 40] }}
             transition={{ duration: 1.2, repeat: Infinity, ease: "linear" }}
           />
@@ -328,25 +328,25 @@ export function AutomationDemoView() {
         className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
       >
         <div className="flex items-center gap-3">
-          <div className="rounded-xl bg-[#0033A0] p-2.5 text-white">
+          <div className="rounded-xl bg-bdb-blue p-2.5 text-white">
             <Sparkles className="size-5" />
           </div>
           <div>
-            <h2 className="text-lg font-semibold tracking-tight text-slate-900">
+            <h2 className="text-subtitulo font-semibold tracking-tight text-slate-900">
               Automatización en Acción
             </h2>
-            <p className="text-xs uppercase tracking-wider text-slate-500">
+            <p className="text-etiqueta uppercase tracking-wider text-slate-500">
               Proceso To-Be en tiempo real — Kari AI
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-3 text-xs">
+        <div className="flex items-center gap-3 text-etiqueta">
           <span className={`rounded px-2 py-1 font-mono-jetbrains ${
             demoRunning ? "bg-emerald-100 text-emerald-700" : elapsed > 0 && !demoRunning ? "bg-amber-100 text-amber-700" : "bg-slate-100 text-slate-500"
           }`}>
             {demoRunning ? "▶ En ejecución" : elapsed > 0 ? "⏸ Pausado" : "Listo"}
           </span>
-          <span className="rounded bg-blue-100 px-2 py-1 font-mono-jetbrains text-[#0033A0]">
+          <span className="rounded bg-blue-100 px-2 py-1 font-mono-jetbrains text-bdb-blue">
             {elapsedSeconds.toFixed(1)}s / {BASE_DURATION / 1000}s
           </span>
           {!completed && (
@@ -355,10 +355,10 @@ export function AutomationDemoView() {
               onClick={demoRunning ? resetDemo : startDemo}
               whileHover={reducedMotion ? undefined : { scale: 1.02 }}
               whileTap={reducedMotion ? undefined : { scale: 0.97 }}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-etiqueta font-bold transition-colors ${
                 demoRunning
                   ? "bg-amber-500 text-white hover:bg-amber-600"
-                  : "bg-[#0033A0] text-white hover:bg-[#002776]"
+                  : "bg-bdb-blue text-white hover:bg-bdb-blue-dark"
               }`}
             >
               {demoRunning ? (
@@ -379,22 +379,22 @@ export function AutomationDemoView() {
         className="mb-6 rounded-xl border border-slate-200 bg-gradient-to-r from-slate-50 to-white p-5 shadow-sm"
       >
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-          <p className="text-xs font-medium uppercase tracking-wider text-slate-400">
+          <p className="text-etiqueta font-medium uppercase tracking-wider text-slate-400">
             Escenario
           </p>
-          <span className="font-mono-jetbrains text-sm text-slate-700">
-            <span className="size-2 inline-block rounded-full bg-[#0033A0] mr-1.5" />
+          <span className="font-mono-jetbrains text-etiqueta-fuerte text-slate-700">
+            <span className="size-2 inline-block rounded-full bg-bdb-blue mr-1.5" />
             Visa ****1234
           </span>
-          <span className="font-mono-jetbrains text-sm font-semibold text-slate-900">$2.450.000</span>
-          <span className="text-sm text-slate-500">Nueva York, USA</span>
-          <span className="text-sm text-slate-500">María González</span>
+          <span className="font-mono-jetbrains text-etiqueta-fuerte font-semibold text-slate-900">$2.450.000</span>
+          <span className="text-etiqueta-fuerte text-slate-500">Nueva York, USA</span>
+          <span className="text-etiqueta-fuerte text-slate-500">María González</span>
         </div>
 
         {/* Progress bar */}
         <div className="mt-4 h-2 overflow-hidden rounded-full bg-slate-100">
           <motion.div
-            className="h-full rounded-full bg-gradient-to-r from-[#0033A0] via-[#1e4db3] to-emerald-500"
+            className="h-full rounded-full bg-gradient-to-r from-bdb-blue via-bdb-blue-light to-emerald-500"
             initial={false}
             animate={{ width: `${progress}%` }}
             transition={{ duration: 0.2, ease: "easeOut" }}
@@ -423,27 +423,27 @@ export function AutomationDemoView() {
                 <motion.div
                   animate={{ rotate: 360 }}
                   transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
-                  className="text-[#0033A0]"
+                  className="text-bdb-blue"
                 >
                   <Loader2 className="size-4" />
                 </motion.div>
-                <span className="text-sm font-semibold text-[#0033A0]">
+                <span className="text-etiqueta-fuerte font-semibold text-bdb-blue">
                   {currentPhase.label}: {currentPhase.desc}
                 </span>
               </div>
-              <span className="font-mono-jetbrains text-xs text-slate-500">
+              <span className="font-mono-jetbrains text-etiqueta text-slate-500">
                 Procesando... {currentPhaseSeconds.toFixed(1)}s
               </span>
             </motion.div>
           ) : completed ? (
             <div className="inline-flex items-center gap-2 text-emerald-700">
               <CheckCircle2 className="size-5" />
-              <span className="text-sm font-semibold">Proceso completado</span>
+              <span className="text-etiqueta-fuerte font-semibold">Proceso completado</span>
             </div>
           ) : (
             <div className="flex items-center gap-2 text-slate-400">
               <Zap className="size-4" />
-              <span className="text-sm">Presiona <strong>Iniciar Demo</strong> para comenzar</span>
+              <span className="text-etiqueta-fuerte">Presiona <strong>Iniciar Demo</strong> para comenzar</span>
             </div>
           )}
         </div>
@@ -478,8 +478,8 @@ export function AutomationDemoView() {
         >
           {/* System Architecture Map */}
           <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h3 className="mb-4 flex items-center gap-2 text-sm font-semibold text-slate-700">
-              <Network className="size-4 text-[#0033A0]" />
+            <h3 className="mb-4 flex items-center gap-2 text-etiqueta-fuerte font-semibold text-slate-700">
+              <Network className="size-4 text-bdb-blue" />
               Arquitectura de Automatización
             </h3>
 
@@ -508,12 +508,12 @@ export function AutomationDemoView() {
                     }`}
                   >
                     <div className={`flex size-8 items-center justify-center rounded-lg ${
-                      isActive ? "bg-blue-100 text-[#0033A0]" : isDone ? "bg-emerald-100 text-emerald-600" : "bg-slate-100 text-slate-400"
+                      isActive ? "bg-blue-100 text-bdb-blue" : isDone ? "bg-emerald-100 text-emerald-600" : "bg-slate-100 text-slate-400"
                     }`}>
                       {isDone ? <CheckCircle2 className="size-4" /> : <Icon className="size-4" />}
                     </div>
-                    <span className={`text-[10px] font-semibold text-center leading-tight ${
-                      isActive ? "text-[#0033A0]" : isDone ? "text-emerald-700" : "text-slate-400"
+                    <span className={`text-etiqueta font-semibold text-center leading-tight ${
+                      isActive ? "text-bdb-blue" : isDone ? "text-emerald-700" : "text-slate-400"
                     }`}>
                       {sys.label}
                     </span>
@@ -526,7 +526,7 @@ export function AutomationDemoView() {
             <div className="flex justify-center py-2">
               <div className="flex items-center gap-1 text-slate-300">
                 <ArrowRight className="size-4" />
-                <div className={`h-0.5 w-16 rounded-full transition-colors duration-500 ${activePhase >= 3 ? "bg-[#0033A0]" : "bg-slate-200"}`}>
+                <div className={`h-0.5 w-16 rounded-full transition-colors duration-500 ${activePhase >= 3 ? "bg-bdb-blue" : "bg-slate-200"}`}>
                   {activePhase >= 3 && (
                     <motion.div className="h-full w-4 rounded-full bg-blue-400" animate={{ x: [0, 64] }} transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }} />
                   )}
@@ -560,12 +560,12 @@ export function AutomationDemoView() {
                     }`}
                   >
                     <div className={`flex size-8 items-center justify-center rounded-lg ${
-                      isActive ? "bg-blue-100 text-[#0033A0]" : isDone ? "bg-emerald-100 text-emerald-600" : "bg-slate-100 text-slate-400"
+                      isActive ? "bg-blue-100 text-bdb-blue" : isDone ? "bg-emerald-100 text-emerald-600" : "bg-slate-100 text-slate-400"
                     }`}>
                       {isDone ? <CheckCircle2 className="size-4" /> : <Icon className="size-4" />}
                     </div>
-                    <span className={`text-[10px] font-semibold text-center leading-tight ${
-                      isActive ? "text-[#0033A0]" : isDone ? "text-emerald-700" : "text-slate-400"
+                    <span className={`text-etiqueta font-semibold text-center leading-tight ${
+                      isActive ? "text-bdb-blue" : isDone ? "text-emerald-700" : "text-slate-400"
                     }`}>
                       {sys.label}
                     </span>
@@ -577,13 +577,13 @@ export function AutomationDemoView() {
 
           {/* Live Activity Feed — visual event cards */}
           <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-slate-700">
-              <Zap className="size-4 text-[#0033A0]" />
+            <h3 className="mb-3 flex items-center gap-2 text-etiqueta-fuerte font-semibold text-slate-700">
+              <Zap className="size-4 text-bdb-blue" />
               Actividad en Tiempo Real
             </h3>
             <div className="space-y-2 max-h-[240px] overflow-y-auto pr-1">
               {elapsed === 0 && (
-                <div className="flex items-center gap-2 rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-400">
+                <div className="flex items-center gap-2 rounded-lg bg-slate-50 px-3 py-2 text-etiqueta text-slate-400">
                   <ArrowRight className="size-3" />
                   Esperando inicio del pipeline...
                 </div>
@@ -610,7 +610,7 @@ export function AutomationDemoView() {
                       }`}
                     >
                       <div className={`flex size-7 shrink-0 items-center justify-center rounded-md ${
-                        isAction ? "bg-blue-100 text-[#0033A0]" : isSuccess ? "bg-emerald-100 text-emerald-600" : isWarning ? "bg-amber-100 text-amber-600" : "bg-slate-100 text-slate-500"
+                        isAction ? "bg-blue-100 text-bdb-blue" : isSuccess ? "bg-emerald-100 text-emerald-600" : isWarning ? "bg-amber-100 text-amber-600" : "bg-slate-100 text-slate-500"
                       }`}>
                         {isAction && <Zap className="size-3.5" />}
                         {isSuccess && <CheckCircle2 className="size-3.5" />}
@@ -618,13 +618,13 @@ export function AutomationDemoView() {
                         {!isAction && !isSuccess && !isWarning && <Server className="size-3.5" />}
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className={`text-xs font-medium truncate ${
-                          isAction ? "text-[#0033A0]" : isSuccess ? "text-emerald-700" : isWarning ? "text-amber-700" : "text-slate-600"
+                        <p className={`text-etiqueta font-medium truncate ${
+                          isAction ? "text-bdb-blue" : isSuccess ? "text-emerald-700" : isWarning ? "text-amber-700" : "text-slate-600"
                         }`}>
                           {log.text}
                         </p>
                       </div>
-                      <span className="shrink-0 font-mono-jetbrains text-[10px] text-slate-400">
+                      <span className="shrink-0 font-mono-jetbrains text-etiqueta text-slate-400">
                         +{(log.timeMs / 1000).toFixed(1)}s
                       </span>
                     </motion.div>
@@ -650,12 +650,12 @@ export function AutomationDemoView() {
                 <Shield className="size-3.5" />
               </div>
               <div className="flex-1">
-                <p className="text-[13px] font-medium text-white">Centro de Operaciones</p>
-                <p className="text-[10px] text-slate-400">Alertas · Kari AI</p>
+                <p className="text-etiqueta font-medium text-white">Centro de Operaciones</p>
+                <p className="text-etiqueta text-slate-400">Alertas · Kari AI</p>
               </div>
               <div className="flex items-center gap-1.5 text-slate-400">
                 <Wifi className="size-3" />
-                <span className="font-mono-jetbrains text-[10px] text-slate-500">14:23</span>
+                <span className="font-mono-jetbrains text-etiqueta text-slate-500">14:23</span>
               </div>
             </div>
 
@@ -667,7 +667,7 @@ export function AutomationDemoView() {
                   animate={{ opacity: 1, scale: 1 }}
                   className="flex justify-center"
                 >
-                  <span className="rounded-lg bg-[#1f2c34] px-3 py-1 text-[10px] text-slate-500">
+                  <span className="rounded-lg bg-[#1f2c34] px-3 py-1 text-etiqueta text-slate-500">
                     Kari AI conectado · Bot activo 24/7
                   </span>
                 </motion.div>
@@ -693,12 +693,12 @@ export function AutomationDemoView() {
                     }`}
                   >
                     {msg.sender === "system" ? (
-                      <span className="rounded-lg bg-[#1f2c34] px-3 py-1.5 text-[10px] leading-relaxed text-slate-400 whitespace-pre-line">
+                      <span className="rounded-lg bg-[#1f2c34] px-3 py-1.5 text-etiqueta leading-relaxed text-slate-400 whitespace-pre-line">
                         {msg.text}
                       </span>
                     ) : (
                       <div
-                        className={`max-w-[82%] rounded-lg px-3 py-2 text-[12px] leading-relaxed whitespace-pre-line ${
+                        className={`max-w-[82%] rounded-lg px-3 py-2 text-etiqueta leading-relaxed whitespace-pre-line ${
                           msg.sender === "bank"
                             ? "rounded-tl-none bg-[#005c4b] text-white"
                             : "rounded-tr-none bg-[#2a3b45] text-white"
@@ -730,7 +730,7 @@ export function AutomationDemoView() {
             <div className="border-t border-[#1f2c34] bg-[#1f2c34] px-4 py-2.5">
               <div className="flex items-center gap-2 rounded-full bg-[#2a3b45] px-3 py-1.5">
                 <MessageCircle className="size-3.5 text-slate-500" />
-                <span className="flex-1 text-[11px] text-slate-500">
+                <span className="flex-1 text-etiqueta text-slate-500">
                   {typingActive ? "María está escribiendo..." : elapsed >= 22000 ? "Chat finalizado" : "Conversación Kari AI"}
                 </span>
               </div>
@@ -756,14 +756,14 @@ export function AutomationDemoView() {
             >
               <CheckCircle2 className="size-8" />
             </motion.div>
-            <h3 className="mt-4 font-mono-jetbrains text-3xl font-bold text-emerald-700">
+            <h3 className="mt-4 font-mono-jetbrains text-titulo font-bold text-emerald-700">
               Alerta resuelta en {BASE_DURATION / 1000} segundos
             </h3>
-            <p className="mt-2 text-sm text-emerald-600">
+            <p className="mt-2 text-etiqueta-fuerte text-emerald-600">
               María González pudo continuar su compra sin interrupción alguna.
               El proceso automatizado eliminó toda fricción para el cliente.
             </p>
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-4 text-sm">
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-4 text-etiqueta-fuerte">
               <span className="text-slate-400 line-through">
                 Proceso manual actual: ~40 minutos
               </span>
@@ -777,7 +777,7 @@ export function AutomationDemoView() {
               whileHover={reducedMotion ? undefined : { scale: 1.01 }}
               whileTap={reducedMotion ? undefined : { scale: 0.98 }}
               transition={{ duration: 0.15 }}
-              className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#0033A0] px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#002776]"
+              className="mt-6 inline-flex items-center gap-2 rounded-lg bg-bdb-blue px-5 py-2.5 text-etiqueta-fuerte font-bold text-white transition-colors hover:bg-bdb-blue-dark"
             >
               <Sparkles className="size-4" />
               Reproducir de nuevo

@@ -62,7 +62,7 @@ const swimlanes: SwimlaneDefinition[] = [
     name: "CRM Banco",
     subtitle: "Identificación y registro",
     icon: PanelsTopLeft,
-    color: "text-[#0033A0] bg-blue-100",
+    color: "text-bdb-blue bg-blue-100",
     predicate: (alert) => alert.fase === "identificacion" || alert.fase === "registro",
   },
   {
@@ -94,7 +94,7 @@ function AlertMiniCard({ alert, mode }: { alert: SimulationAlert; mode: ViewMode
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.25, ease: "easeOut" }}
-        className={`grid min-w-[680px] grid-cols-[130px_110px_1fr_120px_90px] items-center gap-3 rounded-lg border border-[var(--border-subtle)] border-t-[3px] ${borderColor} bg-[var(--bg-elevated)] px-3 py-2 text-xs text-[var(--text-secondary)]`}
+        className={`grid min-w-[680px] grid-cols-[130px_110px_1fr_120px_90px] items-center gap-3 rounded-lg border border-[var(--border-subtle)] border-t-[3px] ${borderColor} bg-[var(--bg-elevated)] px-3 py-2 text-etiqueta text-[var(--text-secondary)]`}
       >
         <span className="font-mono-jetbrains text-slate-900">{alert.id}</span>
         <span className={`badge-compact rounded ${franchiseColor}`}>
@@ -118,20 +118,20 @@ function AlertMiniCard({ alert, mode }: { alert: SimulationAlert; mode: ViewMode
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5">
-          <span className="font-mono-jetbrains text-xs text-slate-400">
+          <span className="font-mono-jetbrains text-etiqueta text-slate-400">
             {alert.id}
           </span>
           <AlertTriangle className="size-3 text-amber-400" />
         </div>
-        <span className={`badge-compact rounded text-[10px] ${franchiseColor}`}>
+        <span className={`badge-compact rounded text-etiqueta ${franchiseColor}`}>
           {alert.franquicia}
         </span>
       </div>
-      <p className="mt-2 text-sm font-medium text-slate-900 truncate">
+      <p className="mt-2 text-etiqueta-fuerte font-medium text-slate-900 truncate">
         {alert.cliente}
       </p>
-      <p className="mt-1 font-mono-jetbrains text-lg font-bold text-slate-900">{formatCOP(alert.monto)}</p>
-      <div className="mt-3 flex items-center justify-between gap-3 text-xs">
+      <p className="mt-1 font-mono-jetbrains text-subtitulo font-bold text-slate-900">{formatCOP(alert.monto)}</p>
+      <div className="mt-3 flex items-center justify-between gap-3 text-etiqueta">
         <span className={`badge-compact rounded px-2 py-0.5 ${franchiseColor}`}>
           {alert.franquicia}
         </span>
@@ -160,12 +160,12 @@ export function PipelineView() {
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <GitBranch className="size-4 text-[#0033A0]" />
-            <h1 className="text-lg font-semibold tracking-tight text-slate-900">
+            <GitBranch className="size-4 text-bdb-blue" />
+            <h1 className="text-subtitulo font-semibold tracking-tight text-slate-900">
               Pipeline de Alertas
             </h1>
           </div>
-          <p className="mt-1 text-xs uppercase tracking-wider text-slate-500">
+          <p className="mt-1 text-etiqueta uppercase tracking-wider text-slate-500">
             Visualización del flujo en tiempo real por área
           </p>
         </div>
@@ -186,9 +186,9 @@ export function PipelineView() {
                 <button
                   key={option.id}
                   type="button"
-                  className={`rounded px-2.5 py-1 text-xs font-medium transition-all ${
+                  className={`rounded px-2.5 py-1 text-etiqueta font-medium transition-all ${
                     active
-                      ? "bg-blue-100 text-[#0033A0]"
+                      ? "bg-blue-100 text-bdb-blue"
                       : "text-slate-600 hover:bg-slate-200 hover:text-slate-900"
                   }`}
                 >
@@ -211,9 +211,9 @@ export function PipelineView() {
                   key={option.id}
                   type="button"
                   onClick={() => setViewMode(option.id as ViewMode)}
-                  className={`inline-flex items-center gap-1.5 rounded px-3 py-1.5 text-xs font-medium transition-all ${
+                  className={`inline-flex items-center gap-1.5 rounded px-3 py-1.5 text-etiqueta font-medium transition-all ${
                     active
-                      ? "bg-[#0033A0] text-white"
+                      ? "bg-bdb-blue text-white"
                       : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
@@ -232,10 +232,10 @@ export function PipelineView() {
       <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
         <div className="mb-4 flex items-center justify-between gap-3">
           <div>
-            <h2 className="text-lg font-semibold tracking-tight text-slate-900">
+            <h2 className="text-subtitulo font-semibold tracking-tight text-slate-900">
               Swimlanes por Aplicativo
             </h2>
-            <p className="mt-1 text-xs uppercase tracking-wider text-slate-500">
+            <p className="mt-1 text-etiqueta uppercase tracking-wider text-slate-500">
               Monitor, franquicias, CRM, Kari AI y PPE coordinados por alertas vivas
             </p>
           </div>
@@ -258,10 +258,10 @@ export function PipelineView() {
                     <Icon className="size-4" />
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-slate-900">{lane.name}</p>
-                    <p className="text-xs text-slate-500">{lane.subtitle}</p>
+                    <p className="text-etiqueta-fuerte font-semibold text-slate-900">{lane.name}</p>
+                    <p className="text-etiqueta text-slate-500">{lane.subtitle}</p>
                   </div>
-                  <span className="ml-auto font-mono-jetbrains text-xs text-slate-500 xl:hidden">
+                  <span className="ml-auto font-mono-jetbrains text-etiqueta text-slate-500 xl:hidden">
                     {lane.alerts.length}
                   </span>
                 </div>
@@ -271,7 +271,7 @@ export function PipelineView() {
                     <div
                       className={
                         viewMode === "cards"
-                          ? "flex gap-2"
+                          ? "grid grid-cols-[repeat(auto-fill,minmax(210px,1fr))] gap-2"
                           : "flex min-w-max flex-col gap-2"
                       }
                     >
@@ -280,7 +280,7 @@ export function PipelineView() {
                       ))}
                     </div>
                   ) : (
-                    <div className="rounded-lg border border-dashed border-[var(--border-subtle)] px-3 py-4 text-xs text-slate-500">
+                    <div className="rounded-lg border border-dashed border-[var(--border-subtle)] px-3 py-4 text-etiqueta text-slate-500">
                       Sin alertas visibles para el filtro actual.
                     </div>
                   )}

@@ -20,7 +20,7 @@ const VolumetricsChart = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 text-center text-sm text-[var(--text-secondary)]">
+      <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 text-center text-etiqueta-fuerte text-[var(--text-secondary)]">
         Cargando panel de métricas...
       </div>
     ),
@@ -40,7 +40,7 @@ const bottlenecks = [
 const blockReasons = [
   { reason: "Monto inusual", value: 36, color: "bg-red-400" },
   { reason: "Ubicación atípica", value: 24, color: "bg-amber-400" },
-  { reason: "Comercio riesgoso", value: 18, color: "bg-[#0033A0]" },
+  { reason: "Comercio riesgoso", value: 18, color: "bg-bdb-blue" },
   { reason: "Velocidad transaccional", value: 14, color: "bg-blue-400" },
   { reason: "Respuesta negativa", value: 8, color: "bg-purple-400" },
 ];
@@ -62,12 +62,12 @@ function MetricCard({
     <article className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-xs uppercase tracking-wider text-slate-500">{label}</p>
+          <p className="text-etiqueta uppercase tracking-wider text-slate-500">{label}</p>
           <div className="mt-3 flex flex-wrap items-baseline gap-2">
-            <span className="font-mono-jetbrains text-xl font-bold text-red-600 line-through">
+            <span className="font-mono-jetbrains text-subtitulo font-bold text-red-600 line-through">
               {current}
             </span>
-            <span className="font-mono-jetbrains text-2xl font-bold text-emerald-700">
+            <span className="font-mono-jetbrains text-titulo font-bold text-emerald-700">
               {target}
             </span>
           </div>
@@ -91,7 +91,7 @@ function HorizontalBar({
 }) {
   return (
     <div className="space-y-1.5">
-      <div className="flex items-center justify-between gap-3 text-xs">
+      <div className="flex items-center justify-between gap-3 text-etiqueta">
         <span className="text-slate-600">{label}</span>
         <span className="font-mono-jetbrains text-slate-700">{value}%</span>
       </div>
@@ -111,12 +111,12 @@ export function MetricasView() {
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <BarChart3 className="size-4 text-[#0033A0]" />
-            <h1 className="text-lg font-semibold tracking-tight text-slate-900">
+            <BarChart3 className="size-4 text-bdb-blue" />
+            <h1 className="text-subtitulo font-semibold tracking-tight text-slate-900">
               Métricas y Análisis
             </h1>
           </div>
-          <p className="mt-1 text-xs uppercase tracking-wider text-slate-500">
+          <p className="mt-1 text-etiqueta uppercase tracking-wider text-slate-500">
             Rendimiento del proceso de alertas antifraude
           </p>
         </div>
@@ -131,9 +131,9 @@ export function MetricasView() {
                   key={filter}
                   type="button"
                   onClick={() => setActiveFilter(filter)}
-                  className={`shrink-0 rounded px-2.5 py-1.5 text-xs font-medium transition-all ${
+                  className={`shrink-0 rounded px-2.5 py-1.5 text-etiqueta font-medium transition-all ${
                     active
-                      ? "bg-blue-100 text-[#0033A0]"
+                      ? "bg-blue-100 text-bdb-blue"
                       : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
                   }`}
                 >
@@ -145,7 +145,7 @@ export function MetricasView() {
 
           <button
             type="button"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-100"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-etiqueta font-medium text-slate-600 transition-colors hover:bg-slate-100"
           >
             <Download className="size-3.5" />
             Exportar CSV
@@ -159,7 +159,7 @@ export function MetricasView() {
           current="40 min"
           target="<2 min"
           icon={Clock}
-          tone="bg-blue-100 text-[#0033A0]"
+          tone="bg-blue-100 text-bdb-blue"
         />
         <MetricCard
           label="Tasa de Falsos Positivos"
@@ -189,24 +189,24 @@ export function MetricasView() {
       <div className="grid gap-4 xl:grid-cols-2">
         <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
           <div className="mb-4">
-            <h2 className="text-lg font-semibold tracking-tight text-slate-900">
+            <h2 className="text-subtitulo font-semibold tracking-tight text-slate-900">
               Mapa de Calor — Cuellos de Botella
             </h2>
-            <p className="mt-1 text-xs uppercase tracking-wider text-slate-500">
+            <p className="mt-1 text-etiqueta uppercase tracking-wider text-slate-500">
               Comparativo de presión operativa por área
             </p>
           </div>
           <div className="space-y-4">
             {bottlenecks.map((item) => (
               <div key={item.area} className="space-y-2">
-                <div className="flex items-center justify-between gap-3 text-xs">
+                <div className="flex items-center justify-between gap-3 text-etiqueta">
                   <span className="text-slate-700">{item.area}</span>
                   <span className="font-mono-jetbrains text-slate-500">
                     tick {formatNumber(tick)}
                   </span>
                 </div>
                 <HorizontalBar label="Actual" value={item.actual} color="bg-red-400" />
-                <HorizontalBar label="To-Be" value={item.toBe} color="bg-[#0033A0]" />
+                <HorizontalBar label="To-Be" value={item.toBe} color="bg-bdb-blue" />
               </div>
             ))}
           </div>
@@ -214,10 +214,10 @@ export function MetricasView() {
 
         <section className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
           <div className="mb-4">
-            <h2 className="text-lg font-semibold tracking-tight text-slate-900">
+            <h2 className="text-subtitulo font-semibold tracking-tight text-slate-900">
               Razones de Bloqueo
             </h2>
-            <p className="mt-1 text-xs uppercase tracking-wider text-slate-500">
+            <p className="mt-1 text-etiqueta uppercase tracking-wider text-slate-500">
               Distribución simulada por motivo de riesgo
             </p>
           </div>

@@ -76,7 +76,7 @@ const ENTITIES: EntityDef[] = [
   {
     name: "AlertaTransaccional",
     icon: ShieldAlert,
-    iconTone: "bg-blue-100 text-[#0033A0]",
+    iconTone: "bg-blue-100 text-bdb-blue",
     attributes: [
       "id",
       "franquicia",
@@ -316,7 +316,7 @@ const FRANQUICIA_TREE = [
 const TIPOS_VALIDACION = [
   {
     categoria: "Identificación",
-    color: "border-blue-200 bg-blue-100 text-[#0033A0]",
+    color: "border-blue-200 bg-blue-100 text-bdb-blue",
     items: [
       "Cliente en CRM",
       "Celular actualizado",
@@ -377,7 +377,7 @@ const AREAS_PROCESO = [
   },
   {
     area: "Identificación",
-    color: "border-blue-200 bg-blue-100 text-[#0033A0]",
+    color: "border-blue-200 bg-blue-100 text-bdb-blue",
     rol: "Bot CRM",
     sistemas: "CRM Banco",
     actividades: "Cruce cliente, celular y datos de contacto",
@@ -401,7 +401,7 @@ const AREAS_PROCESO = [
   },
   {
     area: "Registro",
-    color: "border-blue-200 bg-blue-100 text-[#0033A0]",
+    color: "border-blue-200 bg-blue-100 text-bdb-blue",
     rol: "CRM / Bitácora",
     sistemas: "CRM Banco, PPE",
     actividades: "Tipificación y cierre de caso",
@@ -567,12 +567,12 @@ function SectionTitle({
   return (
     <div className="mb-6">
       <div className="mb-1 flex items-center gap-2">
-        <span className="text-[#0033A0]">{icon}</span>
-        <h2 className="text-lg font-semibold tracking-tight text-slate-900">
+        <span className="text-bdb-blue">{icon}</span>
+        <h2 className="text-subtitulo font-semibold tracking-tight text-slate-900">
           {title}
         </h2>
       </div>
-      <p className="ml-6 text-xs text-slate-500">{subtitle}</p>
+      <p className="ml-6 text-etiqueta text-slate-500">{subtitle}</p>
     </div>
   );
 }
@@ -593,13 +593,13 @@ function EntityCard({ entity, index }: { entity: EntityDef; index: number }) {
         >
           <Icon className="size-5" />
         </div>
-        <h3 className="text-base font-semibold text-slate-900">{entity.name}</h3>
+        <h3 className="text-texto font-semibold text-slate-900">{entity.name}</h3>
       </div>
       <div className="space-y-1.5">
         {entity.attributes.map((attr) => (
           <div key={attr} className="flex items-center gap-2">
             <CircleDot className="size-3 text-slate-600" />
-            <span className="font-mono-jetbrains text-xs text-slate-400">
+            <span className="font-mono-jetbrains text-etiqueta text-slate-400">
               {attr}
             </span>
           </div>
@@ -814,7 +814,7 @@ function RelationDiagram() {
   return (
     <div className="overflow-x-auto rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
       <div className="min-w-[1050px]">
-        <div className="mb-5 flex flex-wrap items-center gap-5 text-xs text-slate-500">
+        <div className="mb-5 flex flex-wrap items-center gap-5 text-etiqueta text-slate-500">
           <div className="flex items-center gap-1.5">
             <span className="h-0.5 w-5 rounded-full bg-slate-400" /> Obligatoria
           </div>
@@ -826,12 +826,12 @@ function RelationDiagram() {
             Indirecta
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="rounded bg-blue-100 px-1.5 py-0.5 font-mono-jetbrains text-[10px] font-bold text-[#0033A0]">
+            <span className="rounded bg-blue-100 px-1.5 py-0.5 font-mono-jetbrains text-etiqueta font-bold text-bdb-blue">
               1:N
             </span>{" "}
             Cardinalidad
           </div>
-          <div className="ml-auto text-[10px] italic text-slate-600">
+          <div className="ml-auto text-etiqueta italic text-slate-600">
             Niveles jerárquicos del modelo antifraude
           </div>
         </div>
@@ -993,9 +993,9 @@ function TaxonomyTree() {
           <div className="flex items-start gap-6">
             <div className="flex shrink-0 flex-col items-center pt-4">
               <div className="flex size-20 items-center justify-center rounded-xl border-2 border-blue-200 bg-blue-100">
-                <ShieldAlert className="size-8 text-[#0033A0]" />
+                <ShieldAlert className="size-8 text-bdb-blue" />
               </div>
-              <span className="mt-2 text-xs font-semibold text-slate-600">
+              <span className="mt-2 text-etiqueta font-semibold text-slate-600">
                 Alerta
               </span>
             </div>
@@ -1010,13 +1010,13 @@ function TaxonomyTree() {
                 >
                   <div className={`rounded-lg border p-3 ${tipo.color}`}>
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-semibold">{tipo.label}</span>
-                      <span className="font-mono-jetbrains text-[10px] opacity-70">
+                      <span className="text-etiqueta font-semibold">{tipo.label}</span>
+                      <span className="font-mono-jetbrains text-etiqueta opacity-70">
                         {tipo.pct}
                       </span>
                     </div>
                     {tipo.desc && (
-                      <p className="mt-1 text-[10px] leading-tight opacity-80">
+                      <p className="mt-1 text-etiqueta leading-tight opacity-80">
                         {tipo.desc}
                       </p>
                     )}
@@ -1026,7 +1026,7 @@ function TaxonomyTree() {
                       {tipo.children.map((child) => (
                         <div
                           key={child.label}
-                          className="py-1 text-[11px] text-slate-400"
+                          className="py-1 text-etiqueta text-slate-400"
                         >
                           <span className={child.color}>{child.label}</span>
                           {child.desc && (
@@ -1061,7 +1061,7 @@ function TaxonomyTree() {
               className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4"
             >
               <div
-                className={`mb-3 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold ${cat.color}`}
+                className={`mb-3 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-etiqueta font-semibold ${cat.color}`}
               >
                 <CheckCircle2 className="size-3" />
                 {cat.categoria}
@@ -1070,7 +1070,7 @@ function TaxonomyTree() {
                 {cat.items.map((item) => (
                   <div
                     key={item}
-                    className="flex items-center gap-2 text-xs text-slate-400"
+                    className="flex items-center gap-2 text-etiqueta text-slate-400"
                   >
                     <div className="size-1.5 rounded-full bg-slate-600" />
                     {item}
@@ -1101,9 +1101,9 @@ function TaxonomyTree() {
                 <div className={`flex-1 rounded-lg border p-3 ${area.color}`}>
                   <div className="mb-2 flex items-center gap-2">
                     <Layers className="size-4" />
-                    <span className="text-xs font-bold">{area.area}</span>
+                    <span className="text-etiqueta font-bold">{area.area}</span>
                   </div>
-                  <div className="space-y-1 text-[11px]">
+                  <div className="space-y-1 text-etiqueta">
                     <div className="flex items-start gap-1">
                       <User className="mt-0.5 size-3 shrink-0" />
                       {area.rol}
@@ -1351,7 +1351,7 @@ function RulesTable() {
       case "Advertencia":
         return "border-amber-200 bg-amber-100 text-amber-700";
       case "Operativa":
-        return "border-blue-200 bg-blue-100 text-[#0033A0]";
+        return "border-blue-200 bg-blue-100 text-bdb-blue";
       default:
         return "border-slate-200 bg-slate-100 text-slate-600";
     }
@@ -1373,22 +1373,22 @@ function RulesTable() {
   return (
     <div className="overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
       <div className="overflow-x-auto">
-        <table className="w-full text-sm">
+        <table className="w-full text-etiqueta-fuerte">
           <thead>
             <tr className="border-b border-[var(--border-subtle)] bg-[var(--bg-elevated)]">
-              <th className="w-12 px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <th className="w-12 px-4 py-3 text-left text-etiqueta font-semibold uppercase tracking-wider text-slate-500">
                 #
               </th>
-              <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <th className="px-4 py-3 text-left text-etiqueta font-semibold uppercase tracking-wider text-slate-500">
                 Regla
               </th>
-              <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <th className="px-4 py-3 text-left text-etiqueta font-semibold uppercase tracking-wider text-slate-500">
                 Condición
               </th>
-              <th className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <th className="px-4 py-3 text-left text-etiqueta font-semibold uppercase tracking-wider text-slate-500">
                 Acción
               </th>
-              <th className="w-32 px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <th className="w-32 px-4 py-3 text-left text-etiqueta font-semibold uppercase tracking-wider text-slate-500">
                 Severidad
               </th>
             </tr>
@@ -1402,21 +1402,21 @@ function RulesTable() {
                 transition={{ delay: i * 0.03 }}
                 className="transition-colors hover:bg-slate-50"
               >
-                <td className="px-4 py-3 font-mono-jetbrains text-xs text-slate-600">
+                <td className="px-4 py-3 font-mono-jetbrains text-etiqueta text-slate-600">
                   {regla.n}
                 </td>
-                <td className="px-4 py-3 text-xs font-medium text-slate-700">
+                <td className="px-4 py-3 text-etiqueta font-medium text-slate-700">
                   {regla.regla}
                 </td>
-                <td className="px-4 py-3 text-xs text-slate-400">
+                <td className="px-4 py-3 text-etiqueta text-slate-400">
                   {regla.condicion}
                 </td>
-                <td className="px-4 py-3 text-xs text-slate-400">
+                <td className="px-4 py-3 text-etiqueta text-slate-400">
                   {regla.accion}
                 </td>
                 <td className="px-4 py-3">
                   <span
-                    className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium ${severityStyle(regla.severidad)}`}
+                    className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-etiqueta font-medium ${severityStyle(regla.severidad)}`}
                   >
                     {severityIcon(regla.severidad)}
                     {regla.severidad}
@@ -1442,12 +1442,12 @@ function GlosarioList() {
           transition={{ delay: i * 0.04 }}
           className="flex gap-3 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4"
         >
-          <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-blue-100 text-[#0033A0]">
+          <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-blue-100 text-bdb-blue">
             <BookOpen className="size-4" />
           </div>
           <div>
-            <h4 className="text-sm font-semibold text-slate-900">{item.term}</h4>
-            <p className="mt-0.5 text-xs leading-relaxed text-slate-400">
+            <h4 className="text-etiqueta-fuerte font-semibold text-slate-900">{item.term}</h4>
+            <p className="mt-0.5 text-etiqueta leading-relaxed text-slate-400">
               {item.def}
             </p>
           </div>
@@ -1464,14 +1464,14 @@ export function OntologiaView() {
     <div className="space-y-6">
       <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}>
         <div className="flex items-center gap-3">
-          <div className="flex size-10 items-center justify-center rounded-lg bg-blue-100 text-[#0033A0]">
+          <div className="flex size-10 items-center justify-center rounded-lg bg-blue-100 text-bdb-blue">
             <Network className="size-5" />
           </div>
           <div>
-            <h1 className="text-xl font-bold tracking-tight text-slate-900">
+            <h1 className="text-subtitulo font-bold tracking-tight text-slate-900">
               Ontología del Proceso
             </h1>
-            <p className="text-sm text-slate-500">
+            <p className="text-etiqueta-fuerte text-slate-500">
               Modelo completo del dominio de Alertas Antifraude
             </p>
           </div>
@@ -1489,9 +1489,9 @@ export function OntologiaView() {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-4 py-2 text-[13px] font-medium transition-all ${
+                className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-4 py-2 text-etiqueta font-medium transition-all ${
                   active
-                    ? "bg-[#0033A0] text-white shadow-sm"
+                    ? "bg-bdb-blue text-white shadow-sm"
                     : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
                 }`}
               >
