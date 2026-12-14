@@ -142,8 +142,8 @@ function toneClasses(tone: string) {
       };
     case "blue-500":
       return {
-        circle: "bg-blue-100 text-[#0033A0]",
-        text: "text-[#0033A0]",
+        circle: "bg-blue-100 text-bdb-blue",
+        text: "text-bdb-blue",
       };
     case "amber-500":
       return {
@@ -237,12 +237,12 @@ export function SimulationPanel() {
   return (
     <section className="mx-auto max-w-3xl rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
       <div className="flex items-start gap-3">
-        <div className="mt-0.5 rounded-xl bg-blue-100 p-2 text-[#0033A0]">
-          <Play className="size-5 fill-[#0033A0]/20" />
+        <div className="mt-0.5 rounded-xl bg-blue-100 p-2 text-bdb-blue">
+          <Play className="size-5 fill-bdb-blue/20" />
         </div>
         <div>
-          <h2 className="text-lg font-semibold tracking-tight text-slate-900">Simulación de Alerta en Tiempo Real</h2>
-          <p className="mt-1 text-xs uppercase tracking-wider text-slate-500">
+          <h2 className="text-subtitulo font-semibold tracking-tight text-slate-900">Simulación de Alerta en Tiempo Real</h2>
+          <p className="mt-1 text-etiqueta uppercase tracking-wider text-slate-500">
             Observa cómo el proceso automatizado resuelve una alerta transaccional
           </p>
         </div>
@@ -250,14 +250,14 @@ export function SimulationPanel() {
 
       <div className="mt-5 rounded-full bg-slate-100">
         <motion.div
-          className="h-1.5 rounded-full bg-gradient-to-r from-[#0033A0] to-[#1e4db3]"
+          className="h-1.5 rounded-full bg-gradient-to-r from-bdb-blue to-bdb-blue-light"
           initial={false}
           animate={{ width: `${progress}%` }}
           transition={{ duration: 0.2, ease: "easeOut" }}
         />
       </div>
 
-      <div className="mt-5 rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600">
+      <div className="mt-5 rounded-lg border border-slate-200 bg-slate-50 p-4 text-etiqueta-fuerte text-slate-600">
         <p className="text-slate-500">Escenario:</p>
         <p className="mt-1 font-mono-jetbrains font-medium text-slate-900">
           Compra inusual detectada — Tarjeta Visa terminada en 1234 — $2.450.000 en Nueva York — Cliente: María González
@@ -271,7 +271,7 @@ export function SimulationPanel() {
           disabled={isRunning}
           whileHover={reducedMotion ? undefined : { scale: 1.01, transition: { duration: 0.15 } }}
           whileTap={reducedMotion ? undefined : { scale: 0.98 }}
-          className="inline-flex items-center gap-2 rounded-lg bg-[#0033A0] px-5 py-2.5 text-sm font-bold text-white transition-all duration-150 transition-transform active:scale-95 hover:bg-[#002776] disabled:cursor-not-allowed disabled:opacity-80"
+          className="inline-flex items-center gap-2 rounded-lg bg-bdb-blue px-5 py-2.5 text-etiqueta-fuerte font-bold text-white transition-all duration-150 transition-transform active:scale-95 hover:bg-bdb-blue-dark disabled:cursor-not-allowed disabled:opacity-80"
         >
           {isRunning ? <Loader2 className="size-5 animate-spin" /> : <Zap className="size-5" />}
           {isRunning ? "Ejecutando..." : finished ? "▶ Reproducir de nuevo" : "EJECUTAR DEMO"}
@@ -308,8 +308,8 @@ export function SimulationPanel() {
                 </motion.div>
 
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-semibold text-[var(--text-primary)]">{step.label}</p>
-                  <p className="text-xs text-[var(--text-secondary)]">{step.description}</p>
+                  <p className="text-etiqueta-fuerte font-semibold text-[var(--text-primary)]">{step.label}</p>
+                  <p className="text-etiqueta text-[var(--text-secondary)]">{step.description}</p>
                 </div>
 
                 <div className="flex items-center gap-2">
@@ -331,7 +331,7 @@ export function SimulationPanel() {
                 <div className="mt-3 flex justify-center">
                   <div className="relative h-8 w-px overflow-hidden bg-slate-200">
                     <motion.div
-                      className="absolute inset-x-0 top-0 h-full bg-[#0033A0]/20"
+                      className="absolute inset-x-0 top-0 h-full bg-bdb-blue/20"
                       animate={isActive || isCompleted ? { opacity: [0.3, 1, 0.3] } : { opacity: 0.3 }}
                       transition={{ duration: 2.2, repeat: isActive ? Infinity : 0, ease: "linear" }}
                     />
@@ -352,12 +352,12 @@ export function SimulationPanel() {
             transition={{ duration: 0.3 }}
             className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 p-6 text-center"
           >
-            <p className="font-mono-jetbrains text-3xl font-bold text-emerald-700">Alerta resuelta en 10 segundos</p>
-            <p className="mt-2 text-sm text-emerald-600">
+            <p className="font-mono-jetbrains text-titulo font-bold text-emerald-700">Alerta resuelta en 10 segundos</p>
+            <p className="mt-2 text-etiqueta-fuerte text-emerald-600">
               El cliente María González pudo continuar su compra sin interrupción
             </p>
 
-            <div className="mt-5 flex flex-col items-center gap-2 text-sm sm:flex-row sm:justify-center sm:gap-4">
+            <div className="mt-5 flex flex-col items-center gap-2 text-etiqueta-fuerte sm:flex-row sm:justify-center sm:gap-4">
               <span className="text-[var(--text-muted)] line-through">Proceso manual actual: <span className="font-mono-jetbrains">~40 minutos</span></span>
               <span className="font-bold text-emerald-700">Proceso automatizado: <span className="font-mono-jetbrains">10 segundos</span></span>
             </div>
@@ -367,12 +367,12 @@ export function SimulationPanel() {
 
       {finished && !isRunning && !done && (
         <div className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 p-6 text-center">
-          <p className="font-mono-jetbrains text-3xl font-bold text-emerald-700">Alerta resuelta en 10 segundos</p>
-          <p className="mt-2 text-sm text-emerald-600">
+          <p className="font-mono-jetbrains text-titulo font-bold text-emerald-700">Alerta resuelta en 10 segundos</p>
+          <p className="mt-2 text-etiqueta-fuerte text-emerald-600">
             El cliente María González pudo continuar su compra sin interrupción
           </p>
 
-          <div className="mt-5 flex flex-col items-center gap-2 text-sm sm:flex-row sm:justify-center sm:gap-4">
+          <div className="mt-5 flex flex-col items-center gap-2 text-etiqueta-fuerte sm:flex-row sm:justify-center sm:gap-4">
             <span className="text-[var(--text-muted)] line-through">Proceso manual actual: <span className="font-mono-jetbrains">~40 minutos</span></span>
             <span className="font-bold text-emerald-400">Proceso automatizado: <span className="font-mono-jetbrains">10 segundos</span></span>
           </div>
