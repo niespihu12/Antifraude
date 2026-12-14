@@ -1,0 +1,35 @@
+/* Tokens de marca de esta simulación (C5). Valores tomados tal cual de globals.css y de los componentes.
+   Canales RGB sin coma para que Tailwind aplique opacidad: rgb(var(--c-…) / 0.5). */
+:root {
+  --c-bdb-azul: 0 51 160; /* #0033A0 */
+  --c-bdb-azul-claro: 30 77 179; /* #1E4DB3 */
+  --c-bdb-azul-oscuro: 0 39 118; /* #002776 */
+  --c-bdb-rojo: 227 24 55; /* #E31837 */
+  --c-estado-activo: 5 150 105; /* #059669 */
+  --c-estado-pendiente: 217 119 6; /* #D97706 */
+  --c-tinta: 15 23 42; /* #0F172A */
+  --c-tinta-suave: 71 85 105; /* #475569 */
+  --c-pizarra: 100 116 139; /* #64748B */
+  --c-fondo: 248 250 252; /* #F8FAFC */
+  --c-linea: 226 232 240; /* #E2E8F0 */
+  --c-linea-fuerte: 203 213 225; /* #CBD5E1 */
+  --c-noche: 11 27 63; /* azul noche del modo Presentación */
+  --c-foco-amarillo: 245 158 11; /* #F59E0B */
+  --c-foco-amarillo-suave: 254 243 199; /* #FEF3C7 */
+
+  /* Papeles semánticos que usa ux-base/tokens.css */
+  --marca-font-texto: var(--font-inter), 'Inter', system-ui, sans-serif;
+  --marca-humano: var(--c-bdb-azul);
+  --marca-asistido: var(--c-foco-amarillo);
+  --marca-asistido-texto: var(--c-estado-pendiente);
+  --marca-automatico: var(--c-estado-activo);
+  --marca-escena: var(--c-noche);
+  --marca-foco: var(--c-foco-amarillo);
+  --marca-foco-suave: var(--c-foco-amarillo-suave);
+  --marca-alerta: var(--c-bdb-rojo);
+  --marca-fondo: var(--c-fondo);
+  --marca-tinta: var(--c-tinta);
+  --marca-tinta-suave: var(--c-tinta-suave);
+  --marca-linea: var(--c-linea);
+  --marca-linea-suave: var(--c-linea);
+}

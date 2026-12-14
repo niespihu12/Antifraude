@@ -1,6 +1,30 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "../tokens-marca.css";
+@import "../ux-base/tokens.css";
+@import "../ux-base/ux-base.css";
+
+/* La cifra usa la misma JetBrains Mono que carga next/font */
+:root {
+  --font-cifra: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* C4 · escala tipográfica: seis tamaños, nada por debajo de 13 px (valores en ux-base/tokens.css) */
+@theme {
+  --text-heroe: var(--fs-heroe);
+  --text-heroe--line-height: 1.05;
+  --text-titulo: var(--fs-titulo);
+  --text-titulo--line-height: 1.2;
+  --text-subtitulo: var(--fs-subtitulo);
+  --text-subtitulo--line-height: 1.35;
+  --text-texto: var(--fs-texto);
+  --text-texto--line-height: 1.5;
+  --text-etiqueta-fuerte: var(--fs-etiqueta-fuerte);
+  --text-etiqueta-fuerte--line-height: 1.4;
+  --text-etiqueta: var(--fs-etiqueta);
+  --text-etiqueta--line-height: 1.4;
+}
 
 @theme inline {
   --color-background: var(--background);
@@ -9,6 +33,10 @@
   --font-sans: var(--font-inter);
   --font-mono: var(--font-jetbrains-mono);
   --font-heading: var(--font-inter);
+  --color-bdb-blue: rgb(var(--c-bdb-azul));
+  --color-bdb-blue-light: rgb(var(--c-bdb-azul-claro));
+  --color-bdb-blue-dark: rgb(var(--c-bdb-azul-oscuro));
+  --color-bdb-red: rgb(var(--c-bdb-rojo));
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -166,7 +194,7 @@
 .badge-compact {
   padding: 2px 8px;
   border-radius: 4px;
-  font-size: 11px;
+  font-size: var(--fs-etiqueta);
   font-weight: 500;
   letter-spacing: 0.02em;
 }

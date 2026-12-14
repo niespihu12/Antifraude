@@ -1,5 +1,10 @@
 import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
+import { extendTailwindMerge } from "tailwind-merge";
+
+import { UX_TW_MERGE } from "@/ux-base/twMerge";
+
+// Sin esto text-etiqueta y text-white se pisan entre sí (escala tipográfica de ux-base).
+const twMerge = extendTailwindMerge(UX_TW_MERGE);
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
